@@ -130,7 +130,7 @@ export type Tier = 'priority' | 'standard' | 'light'
 /** Where you are with your body-weight goal. Cutting changes what "progress" and "coaching" mean. */
 export type Phase = 'build' | 'maintain' | 'cut'
 /** How many hard sets per muscle per week you realistically train. */
-export type VolumeStyle = 'efficient' | 'standard' | 'high'
+export type VolumeStyle = 'minimal' | 'efficient' | 'standard' | 'high'
 export type GoalId = 'vtaper' | 'glutes' | 'balanced' | 'custom'
 
 export interface SkipEntry {

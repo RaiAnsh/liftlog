@@ -85,7 +85,7 @@ Miss all three and the next day asks you to lock back in, with a normal day's ef
   Switch to "My templates" and assign them yourself. "Up next" follows the plan, and a week strip shows what's done, skipped 😢 or coming up.
 - **Phase:** tell it whether you're **Building**, **Maintaining** or **Cutting**. On a cut, the target is to *match last time* (holding your weights is the win),
   it stops suggesting extra sets, and flat lifts aren't flagged as stalled.
-- **Volume style:** **Efficient** (about 2 hard sets per exercise), **Standard** or **High** set how many weekly sets each muscle aims for. LiftLog suggests Efficient
+- **Volume style:** **Minimal** (about 4 to 8 sets a muscle a week), **Efficient** (about 2 hard sets per exercise), **Standard** or **High** set how many weekly sets each muscle aims for. LiftLog suggests Efficient
   if that's how you already train. 14–22 weekly sets is the maximise-growth end, not a requirement.
 - **Recommended for you:** a couple of nudges, like easy cardio when you're cutting, a rest day after a long run of training days, or the workout that hits your
   most under-trained priority muscle.

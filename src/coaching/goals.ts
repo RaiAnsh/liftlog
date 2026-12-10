@@ -4,15 +4,18 @@ import { MUSCLES, type GoalId, type Muscle, type Settings, type Tier, type Volum
  * Weekly hard sets per muscle for each tier and volume style. Research finds more weekly sets generally means
  * more growth with diminishing returns, but low volume still works, so the style matches how you really train:
  * "efficient" suits about 2 hard sets per exercise, "standard" about 3, "high" is for maximum growth if you recover well.
+ * "minimal" starts from the roughly 4 weekly sets a muscle that Iversen et al. (2021) recommend as a floor;
  * "Light" is a maintenance dose. Every range is editable per muscle.
  */
 export const STYLE_RANGE: Record<VolumeStyle, Record<Tier, { min: number; max: number }>> = {
+  minimal: { priority: { min: 6, max: 10 }, standard: { min: 4, max: 8 }, light: { min: 2, max: 4 } },
   efficient: { priority: { min: 8, max: 14 }, standard: { min: 6, max: 10 }, light: { min: 3, max: 6 } },
   standard: { priority: { min: 14, max: 22 }, standard: { min: 10, max: 16 }, light: { min: 5, max: 9 } },
   high: { priority: { min: 16, max: 26 }, standard: { min: 12, max: 18 }, light: { min: 6, max: 10 } },
 }
-export const STYLE_LABEL: Record<VolumeStyle, string> = { efficient: 'Efficient', standard: 'Standard', high: 'High' }
+export const STYLE_LABEL: Record<VolumeStyle, string> = { minimal: 'Minimal', efficient: 'Efficient', standard: 'Standard', high: 'High' }
 export const STYLE_HINT: Record<VolumeStyle, string> = {
+  minimal: 'Short on time or not into lots of sets. Smaller gains than higher volume, but it works if the sets are hard.',
   efficient: 'About 2 hard sets per exercise. Time-friendly and still effective.',
   standard: 'About 3 hard sets per exercise. A solid, well-supported default.',
   high: 'Maximum growth if you recover well, with diminishing returns.',

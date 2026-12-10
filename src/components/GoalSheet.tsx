@@ -13,7 +13,7 @@ const PHASES: { id: Phase; label: string; hint: string }[] = [
   { id: 'maintain', label: 'Maintaining', hint: 'Holding body weight steady while you keep training.' },
   { id: 'cut', label: 'Cutting', hint: 'In a calorie deficit. Matching your last session keeps your muscle, so the coach stops pushing for more.' },
 ]
-const STYLES: VolumeStyle[] = ['efficient', 'standard', 'high']
+const STYLES: VolumeStyle[] = ['minimal', 'efficient', 'standard', 'high']
 const tierColors = (tiers: Record<Muscle, Tier>) =>
   Object.fromEntries(MUSCLES.filter((m) => tiers[m] !== 'light').map((m) => [m, tiers[m] === 'priority' ? 'rgb(var(--accent))' : 'rgb(var(--accent) / 0.38)'])) as Partial<Record<Muscle, string>>
 
@@ -38,8 +38,9 @@ export default function GoalSheet({ onClose }: { onClose: () => void }) {
   }
   async function pickStyle(v: VolumeStyle) {
     await setSetting('volumeStyle', v)
-    if (goal) await setSetting('weeklyTargets', targetsFor(goal.tiers, v)) // re-tune the weekly ranges to the new style
-    showToast(`${STYLE_LABEL[v]} volume`, { sub: goal ? 'Your weekly set targets were updated.' : 'It will apply when you pick a goal.' })
+    // re-tune the weekly ranges to the new style; with no goal picked yet, use the balanced one so the change still counts
+    await setSetting('weeklyTargets', targetsFor(goal?.tiers ?? GOALS[2].tiers, v))
+    showToast(`${STYLE_LABEL[v]} volume`, { sub: 'Your weekly set targets were updated.' })
   }
   const close = () => { void setSetting('goalAsked', true); onClose() }
 
@@ -74,7 +75,7 @@ export default function GoalSheet({ onClose }: { onClose: () => void }) {
 
           <div className="space-y-2 pt-2">
             <div className="label">How much do you train each muscle?</div>
-            <div className="grid grid-cols-3 gap-1 rounded-xl bg-card2 p-1">
+            <div className="grid grid-cols-4 gap-1 rounded-xl bg-card2 p-1">
               {STYLES.map((v) => (
                 <button key={v} onClick={() => pickStyle(v)} className={`rounded-lg py-2 text-sm font-bold transition-colors ${volumeStyle === v ? 'bg-accent text-white' : 'text-mute'}`}>
                   {STYLE_LABEL[v]}{suggested === v && <span className="ml-1 text-[10px] opacity-80">★</span>}

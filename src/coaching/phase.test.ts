@@ -28,6 +28,9 @@ describe('volume styles', () => {
     const r = targetsFor(goalPreset('vtaper')!.tiers, 'efficient')
     expect(r.chest).toEqual({ min: 8, max: 14 })
     expect(r.quads).toEqual({ min: 3, max: 6 })
+    // minimal: the ~4 sets a week floor from Iversen et al. 2021 for muscles you're growing
+    expect(STYLE_RANGE.minimal.standard.min).toBe(4)
+    for (const t of ['priority', 'standard', 'light'] as const) expect(STYLE_RANGE.minimal[t].max).toBeLessThan(STYLE_RANGE.efficient[t].max)
   })
   it('suggests efficient when you usually do about 2 sets per exercise, and needs enough history', () => {
     const workouts = Array.from({ length: 6 }, (_, i) => wk(i + 1, i + 1))
