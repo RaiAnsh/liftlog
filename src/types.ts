@@ -113,7 +113,18 @@ export interface Settings {
   plan: (number | null)[] | null
   planDays: number[]
   coachState: CoachState
+  /** the day-by-day challenge (see coaching/lockin.ts); null when you aren't on one */
+  lockIn: LockIn | null
 }
+
+export interface LockIn {
+  /** local calendar date of day 1, "YYYY-MM-DD" */
+  start: string
+  length: number
+  /** things you ticked by hand, by local date. Logged workouts count without being listed here */
+  marks: Record<string, Partial<Record<LockInHabit, boolean>>>
+}
+export type LockInHabit = 'gym' | 'cardio' | 'deficit'
 
 export type Tier = 'priority' | 'standard' | 'light'
 /** Where you are with your body-weight goal. Cutting changes what "progress" and "coaching" mean. */
@@ -161,6 +172,7 @@ export const DEFAULT_SETTINGS: Settings = {
   plan: null,
   planDays: [],
   coachState: { deload: {}, dismissed: {} },
+  lockIn: null,
 }
 
 /** A set while a workout is in progress. Weight is kg, null until entered. */

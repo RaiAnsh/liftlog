@@ -9,6 +9,7 @@ import { EXAMPLE_TEMPLATES, type ExampleTemplate } from '../data/templates'
 import { db } from '../db/db'
 import { useSettings, useSettingsReady } from '../db/settings'
 import GoalSheet from '../components/GoalSheet'
+import LockInCard from '../components/LockIn'
 import TemplateOfferSheet from '../components/TemplateOfferSheet'
 import PlanSheet from '../components/PlanSheet'
 import RecommendedSection from '../components/RecommendedSection'
@@ -62,6 +63,8 @@ export default function Workout() {
   return (
     <div className="space-y-5">
       <Title>Start Workout</Title>
+
+      <LockInCard h={h} settings={settings} now={now} />
 
       <section className="space-y-2">
         <div className="label">Quick start</div>

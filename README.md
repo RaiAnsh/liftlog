@@ -70,6 +70,12 @@ pick the equipment and tap the muscles it works (once for a main muscle, again f
 volume, goal targets, coach tips and Push/Pull/Legs filing exactly like a built-in one. You can fix the muscles of any exercise later from its page.
 Cardio exercises are logged as time and distance instead of weight and reps.
 
+## 90-day lock in
+
+On the Workout tab, start a **90-day lock in**. A day counts if you do at least one of: **gym**, **cardio** or a **calorie deficit**.
+Logged lifting and cardio tick themselves; you tick the deficit (the app doesn't track food). You see *Day N/90*, your streak and a tip.
+Miss all three and the next day asks you to lock back in, with a normal day's effort, not a punishment. Tap **All days** to fix a day you forgot.
+
 ## Plan your week, phases and recommendations
 
 - **Plan your week:** on the Workout tab, pick the days you're free and LiftLog suggests a split that fits **how many days you train and what you're building**:
